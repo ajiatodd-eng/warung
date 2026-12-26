@@ -1,0 +1,40 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1115"><title>Admin Cabang</title>
+<style>body{margin:0;background:#0f1115;color:#f5f5f5;font:16px system-ui;padding:20px;max-width:420px;margin:auto}
+h1{font-size:1.5rem}section{background:#1b1e26;border-radius:24px;padding:18px;margin-bottom:14px}
+.s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;background:#0f1115;padding:6px;border-radius:18px}
+button{border:0;border-radius:13px;padding:14px 0;font:700 .95rem system-ui;background:none;color:#8b90a0}
+.Buka{background:#22c55e;color:#06210f}.Habis{background:#ffb020;color:#2b1b00}.Tutup{background:#ef4444;color:#fff}
+#m{color:#8b90a0;min-height:1.4em;text-align:center}#g{display:block;margin:auto}input,textarea{box-sizing:border-box;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#0f1115;color:#fff;font:16px system-ui}#t{width:100%;margin-top:10px}</style><style>
+body{background:linear-gradient(130deg,#0b1020,#2a1458,#06303a,#0b1020)!important;background-size:300% 300%!important;animation:bg 12s ease infinite;min-height:100vh}
+@keyframes bg{50%{background-position:100% 100%}}
+section{background:#ffffff14!important;border:1px solid #ffffff26;backdrop-filter:blur(16px);box-shadow:0 20px 40px -24px #000}
+.intro section{animation:naik .6s cubic-bezier(.2,1.3,.4,1) both}.intro section:nth-child(2){animation-delay:.1s}.intro section:nth-child(3){animation-delay:.2s}
+@keyframes naik{from{opacity:0;transform:translateY(30px) scale(.95)}}
+h1{background:linear-gradient(90deg,#ffd166,#ff6fb5,#6ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,a{transition:transform .15s,box-shadow .3s;-webkit-tap-highlight-color:transparent}button:active,a:active{transform:scale(.9)}
+.Buka,.Habis,.Tutup{box-shadow:0 0 22px -4px currentColor,0 0 18px #ffffff40;animation:pop .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.8)}}
+#pop>div,.p{animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.load{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:6px solid #ffffff30;border-top-color:#ffd166;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><h1>Status Warung</h1><div id="l"></div><section><b>Teks saat semua tutup</b><input id="j" maxlength="80" placeholder="Judul"><textarea id="p" rows="4" maxlength="500" placeholder="Alasan tutup"></textarea><button id="t" class="Buka">Simpan Teks</button></section><p id="m">Memuat…</p><button id="g">Ganti PIN</button><script>
+var isi=0,API="https://script.google.com/macros/s/AKfycbyvlAgpsvDrEaz3ZV7Xix4DlsfPJ8G35Oiifvap952NW6sTjHyCKBQmJQ9D-OfqFl2U/exec",pin=localStorage.getItem("pin")||"";
+function show(s){if(!isi){j.value=s.judul;p.value=s.pesan;isi=1}l.innerHTML="";[["c2","Cabang 2","Jl. Patriot"],["c1","Cabang 1","Jl. Assyafiiyah"]].forEach(function(c){
+var e=document.createElement("section");e.innerHTML="<b>"+c[1]+"</b> · "+c[2]+"<div class='s'></div>";
+["Buka","Habis","Tutup"].forEach(function(v){var b=document.createElement("button");b.textContent=v;if(s[c[0]]==v)b.className=v;b.onclick=function(){set(c[0],v)};e.lastChild.appendChild(b)});l.appendChild(e)})}
+function kirim(o,ok){m.textContent="Sebentar…";fetch(API,o).then(function(r){return r.json()}).then(function(s){
+if(s.error){m.textContent=s.error;if(s.error=="PIN salah"){pin="";localStorage.removeItem("pin")}return}
+show(s);m.textContent=ok}).catch(function(){m.textContent="Gagal tersambung"})}
+function simpan(d){if(!pin){pin=prompt("Masukkan PIN penjual")||"";if(!pin)return;localStorage.setItem("pin",pin)}
+d.pin=pin;kirim({method:"POST",body:new URLSearchParams(d)},"Tersimpan ✓")}
+function set(id,v){simpan({id:id,status:v})}
+t.onclick=function(){simpan({judul:j.value,pesan:p.value})};
+g.onclick=function(){pin="";localStorage.removeItem("pin");m.textContent="PIN dihapus dari HP ini"};
+kirim({cache:"no-store"},"");
+</script><script>
+var AC;function nada(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();f.forEach(function(h,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;o.type="triangle";o.frequency.value=h;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+document.addEventListener("click",function(e){var b=e.target.closest("button,a");if(!b)return;var x=b.textContent;nada(x=="Buka"?[523,659,784]:x=="Habis"?[440,330]:x=="Tutup"?[300,200]:[660,880]);if(navigator.vibrate)navigator.vibrate(20)},true);
+document.body.classList.add("intro");setTimeout(function(){document.body.classList.remove("intro")},1200);
+</script></body></html>

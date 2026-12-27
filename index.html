@@ -19,10 +19,10 @@ var API="https://script.google.com/macros/s/AKfycbyvlAgpsvDrEaz3ZV7Xix4DlsfPJ8G3
 function rute(t){return "https://www.google.com/maps/dir/?api=1&travelmode=two-wheeler&dir_action=navigate&destination="+encodeURIComponent(t)}
 var c2=rute("Nasi Bebek Cak Dul 99, Jl. Patriot, Jakasampurna, Bekasi"),c1=rute("Jl. Assyafiiyah No.6, Jakasampurna, Bekasi Barat");
 fetch(API,{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
-var di=new URLSearchParams(location.search).get("di"),urut=di=="c1"?["c1","c2"]:["c2","c1"];
+var di=new URLSearchParams(location.search).get("di"),urut=di=="c2"?["c1","c2"]:["c2","c1"];
 var t=urut.filter(function(k){return s[k]=="Buka"})[0];
 if(!t){m.innerHTML="<div class='p' role='alertdialog'><div style='font-size:3rem'>⚠️</div><h2></h2><p></p></div>";m.querySelector("h2").textContent=s.judul;m.querySelector("p").textContent=s.pesan;m.onclick=function(){nada([300,200])};setTimeout(function(){nada([300,200])},50);return}
-if(t==di){m.textContent="Cabang ini sedang buka. Silakan pesan di sini 😊";return}
+if(t==di){m.textContent="Cabang satunya sedang tidak melayani. Silakan pesan di sini 😊";return}
 var u=t=="c1"?c1:c2;
 m.innerHTML="<div class='load'></div>Membuka rute…<a href='"+u+"'>Buka Rute</a>";setTimeout(function(){location.replace(u)},900)
 }).catch(function(){m.innerHTML="Status belum bisa dicek.<a href='"+c2+"'>Rute Cabang 2</a><a href='"+c1+"'>Rute Cabang 1</a>"});
